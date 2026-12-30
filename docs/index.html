@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipCost — AI Video Cost Calculator</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;background:#0f1115;color:#e8eaf0}
+h1{font-size:1.6rem}label{display:block;margin:.7rem 0 .2rem;color:#aab}input,select{width:100%;padding:.55rem;border-radius:8px;border:1px solid #333;background:#171a21;color:#fff;box-sizing:border-box}
+.out{background:#171a21;border:1px solid #2a2f3a;border-radius:12px;padding:1rem;margin-top:1.2rem;line-height:1.9}
+.big{font-size:1.8rem;font-weight:700;color:#7ee2a8}.note{color:#889;font-size:.85rem}</style></head><body>
+<h1>🎬 ClipCost</h1><p>AI video generation cost — including retakes &amp; failures.<br>AI 视频生成成本计算器（含重抽与失败率）</p>
+<label>Shots 镜数</label><input id="shots" type="number" value="15" min="1">
+<label>Seconds per shot 每镜秒数</label><input id="sec" type="number" value="6" min="1">
+<label>Your rate USD/sec 你的单价（美元/秒，可编辑估算）</label><input id="rate" type="number" value="0.15" step="0.01" min="0">
+<label>Resolution 分辨率</label><select id="res"><option value="0.6">480p ×0.6</option><option value="1" selected>720p ×1.0</option><option value="1.8">1080p ×1.8</option><option value="3.5">4K ×3.5</option></select>
+<label>Planned retakes per shot 每镜计划重抽</label><input id="retakes" type="number" value="2" min="0" step="0.5">
+<label>Success rate 成功率 (0–1)</label><input id="sr" type="number" value="0.7" min="0.05" max="1" step="0.05">
+<label>Budget USD 预算（美元）</label><input id="budget" type="number" value="50" min="0">
+<div class="out" id="out"></div>
+<p class="note">Rates are editable estimates, not official provider prices. 单价为可编辑估算，非官方价格。CLI + source: <a href="https://github.com/nligu777-create/clipcost-ai-video" style="color:#7ab8ff">GitHub</a></p>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const shots=+$("shots").value,sec=+$("sec").value,rate=+$("rate").value,f=+$("res").value,
+rt=+$("retakes").value,sr=Math.min(1,Math.max(.01,+$("sr").value)),budget=+$("budget").value;
+const attempts=(1+rt)/sr,one=shots*sec*rate*f,total=one*attempts,final=shots*sec;
+const perShot=sec*rate*f*attempts,fit=perShot>0?Math.floor(budget/perShot):"∞";
+$("out").innerHTML=`Expected total 预期总价<br><span class="big">$${total.toFixed(2)}</span><br>`+
+`One clean pass 干净一遍： $${one.toFixed(2)} · Attempts/shot 每镜尝试： ${attempts.toFixed(2)}<br>`+
+`Final video 成片： ${final}s · $${(total/final).toFixed(2)}/final-sec 每成片秒<br>`+
+`Seconds generated 实际生成： ${(final*attempts).toFixed(0)}s · Budget fits 预算可拍： ${fit} shots 镜`;}
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));calc();
+</script></body></html>

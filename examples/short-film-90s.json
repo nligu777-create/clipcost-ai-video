@@ -1,0 +1,6 @@
+{
+  "note": "Example only. Rates are editable estimates, not official provider prices.",
+  "shots": 15, "seconds_per_shot": 6, "rate_per_second_usd": 0.15,
+  "resolution": "720p", "retakes_per_shot": 2, "success_rate": 0.7,
+  "command": "clipcost --shots 15 --seconds 6 --rate 0.15 --retakes 2 --success-rate 0.7 --budget 50 --compare"
+}
