@@ -55,3 +55,9 @@ clipcost --shots 15 --seconds 6 --rate 0.15 --resolution 720p --retakes 2 --succ
 分辨率系数（代码内可改）：480p ×0.6 · 720p ×1.0 · 1080p ×1.8 · 4K ×3.5。
 
 MIT 协议。姊妹工具：[ShotForge](https://github.com/nligu777-create/shotforge-ai-video)——提示词编译器与生成前检查器（先用它提高成功率，再来这里算账）。
+
+## Sister tools 姊妹工具
+
+- [ShotForge](https://github.com/nligu777-create/shotforge-ai-video) — AI video prompt compiler & preflight checker
+- [BeatSplit](https://github.com/nligu777-create/beatsplit-ai-video) — per-second beat splitter & timeline validator
+- [AnchorSheet](https://github.com/nligu777-create/anchorsheet-ai-video) — character consistency anchor-sheet generator
